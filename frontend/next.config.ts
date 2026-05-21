@@ -1,8 +1,13 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import path from 'path'
+import type { NextConfig } from 'next'
+
+const nextConfig: NextConfig = {
   reactStrictMode: true,
   images: {
     domains: [],
+  },
+  turbopack: {
+    root: path.resolve(__dirname),
   },
   async headers() {
     return [

@@ -80,7 +80,7 @@ export default function ReportClient({ auditId }: ReportClientProps) {
     navigator.clipboard.writeText(shareUrl).then(() => toast.success('Share link copied!'))
   }
 
-  const isHighSavings = report.annualSavings >= 500 * 12
+  const isHighSavings = report.monthlySavings >= 500
 
   return (
     <div style={{ minHeight: '100vh', background: '#080A0F', paddingTop: 72 }}>
