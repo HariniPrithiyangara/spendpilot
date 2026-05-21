@@ -81,38 +81,43 @@ NEXT_PUBLIC_API_URL=http://localhost:8000
 
 ---
 
-## 🏁 Quick Start Guide
+## 🏁 Quick Start Guide (Monorepo Orchestrator)
 
-### Start the Python Backend
-1. Navigate to the backend folder:
-   ```bash
-   cd backend
-   ```
-2. Create a virtual environment and install requirements:
-   ```bash
-   py -m venv venv
-   .\venv\Scripts\pip install -r requirements.txt
-   ```
-3. Run the application:
-   ```bash
-   .\venv\Scripts\uvicorn app.main:app --reload --port 8000
-   ```
-4. Verify the health route at `http://localhost:8000/health`.
+SpendPilot is organized as an integrated monorepo. You can easily bootstrap and run both the frontend and backend simultaneously using the root-level scripts.
 
-### Start the Next.js Frontend
-1. Navigate to the frontend folder:
-   ```bash
-   cd ../frontend
-   ```
-2. Install packages:
-   ```bash
-   npm install
-   ```
-3. Start the dev server:
-   ```bash
-   npm run dev
-   ```
-4. Open your browser to `http://localhost:3000`.
+### 1. One-Time Setup & Installation
+At the root of the `spendpilot/` directory, install all required dependencies (frontend `npm` packages, backend `venv`, and `requirements.txt`) with a single command:
+```bash
+# Install root orchestrator utilities
+npm install
+
+# Bootstrap frontend packages
+cd frontend
+npm install
+
+# Bootstrap backend virtual environment
+cd ../backend
+python -m venv venv
+.\venv\Scripts\pip install -r requirements.txt
+```
+
+### 2. Run Both Servers Concurrently
+From the root `spendpilot/` directory, run both servers together with a single terminal window:
+```bash
+npm run dev
+```
+This launches:
+* **Frontend**: Next.js 15 dev server on [http://localhost:3000](http://localhost:3000)
+* **Backend**: FastAPI server on [http://localhost:8000](http://localhost:8000)
+
+### 3. Verify Health Check
+Ensure the backend is healthy by visiting [http://localhost:8000/health](http://localhost:8000/health).
+
+### 4. Running Backend Tests
+To run the automated calculation unit tests from the root folder:
+```bash
+npm run test:backend
+```
 
 ---
 
