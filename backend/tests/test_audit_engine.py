@@ -103,7 +103,7 @@ def test_openai_api_spend_optimization():
             toolId=ToolId.openai_api,
             planId="payg",
             seats=1,
-            monthlySpend=500.0
+            monthlySpend=600.0
         )
     ]
     
@@ -114,7 +114,7 @@ def test_openai_api_spend_optimization():
     
     assert rec.toolId == "openai_api"
     assert rec.recommendedAction == RecommendationType.optimize_seats
-    assert rec.estimatedSavings == 175.0  # 500 * 35% = 175
+    assert rec.estimatedSavings == 210.0  # 600 * 35% = 210
     assert rec.priority == Priority.high
     assert "gpt-4o-mini" in rec.reason
 
